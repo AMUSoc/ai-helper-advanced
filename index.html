@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>老師的 AI 小幫手｜進階</title>
+<title>API 串接實作（進階）｜從單次呼叫到批次自動化</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: sticky tab nav + one content panel at a time; green-white classroom look */
@@ -189,9 +189,9 @@ h2 .letter{display:inline-flex;width:34px;height:34px;border-radius:10px;backgro
 <section class="panel on" id="home" role="tabpanel">
   <div class="hero">
     <div>
-      <span class="eyebrow">在職專班 ‧ API 串接實作 進階</span>
-      <h1>讓小幫手<br>真的上班</h1>
-      <p class="lead">上一堂做出了自己的小幫手。這一堂讓它一次處理一整班、看得懂手寫、少亂編，還能變成同事也能用的小工具。一樣不用寫程式。</p>
+      <span class="eyebrow">API 串接實作 ‧ 進階</span>
+      <h1>從單次呼叫<br>到批次自動化</h1>
+      <p class="lead">讓小幫手真的上班：上一堂做出了自己的小幫手，這一堂讓它一次處理一整班、看得懂手寫、少亂編，還能變成同事也能用的小工具。一樣不用寫程式。</p>
       <div class="meta">
         <span><b>對象</b>　上過第一堂的老師</span>
         <span><b>講者</b>　李冠霖 ‧ 毛焦點科技 資訊長</span>
@@ -283,7 +283,7 @@ h2 .letter{display:inline-flex;width:34px;height:34px;border-radius:10px;backgro
     <div class="step">
       <header><div class="n">1</div><div><h3>一次處理一整班</h3><small>資料放 Google 試算表，它一列一列寫，結果寫回去。</small></div></header>
       <ol>
-        <li><b>連接 Google 試算表</b>那一格：網址框留空，按 ▶。跳出 Google 授權視窗，選你的帳號、按<b>允許</b></li>
+        <li><b>連接 Google 試算表</b>那一格：網址框留空，按 ▶。會跳<b>兩個</b>視窗：先在筆記本上按<b>允許</b>，接著另外跳出的 Google 小視窗選你的帳號，一路按<b>繼續／允許</b>到它自己關掉</li>
         <li>它會在你的雲端硬碟建一份「小幫手_班級評語範例」，並印出網址。點開，放在另一個分頁</li>
         <li><b>一列一列寫評語</b>那一格：「最多做幾列」先維持 3，按 ▶</li>
         <li>回試算表看那三則評語。不滿意：改框框裡的指令，把那三格評語清空，再按一次</li>
@@ -377,6 +377,7 @@ h2 .letter{display:inline-flex;width:34px;height:34px;border-radius:10px;backgro
       <tr><td><b>狀態碼 404</b></td><td>模型名稱有變</td><td>請舉手，講者會給新的名稱</td></tr>
       <tr><td><b>狀態碼 429，或「等幾秒再送」</b></td><td>免費額度每分鐘有上限</td><td>正常現象，程式會自己等。一直出現就休息一分鐘</td></tr>
       <tr><td><b>授權視窗沒跳出來</b></td><td>瀏覽器擋了彈出式視窗</td><td>網址列右邊按「一律允許彈出式視窗」，再按一次 ▶</td></tr>
+      <tr><td><b>credential propagation was unsuccessful</b></td><td>Google 的小視窗沒按完、被關掉或被擋住</td><td>再按一次 ▶，把跳出來的兩個視窗都按完</td></tr>
       <tr><td><b>授權時說沒有權限</b></td><td>學校帳號被管制</td><td>改用個人 Gmail 開筆記本</td></tr>
       <tr><td><b>找不到「觀察」「評語」欄</b></td><td>第一列的標題不一樣</td><td>試算表第一列要一字不差寫「觀察」和「評語」</td></tr>
       <tr><td><b>評語沒有寫進去</b></td><td>那一格已經有字，被跳過了</td><td>把想重寫的那幾格清空，再按 ▶</td></tr>
